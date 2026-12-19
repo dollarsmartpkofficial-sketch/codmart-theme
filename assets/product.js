@@ -126,4 +126,26 @@
       { rootMargin: '0px 0px -40px 0px' }
     ).observe(anchor);
   }
+
+  /* ---------- sticky "Buy it now" — add current variant, go to checkout ---------- */
+  var buyNow = document.querySelector('[data-sticky-buynow]');
+  if (buyNow) {
+    buyNow.addEventListener('click', function () {
+      var id = variantInput ? variantInput.value : '';
+      if (!id && picker) { var v = findVariant(selectedOptions()); id = v && v.id; }
+      if (!id) return;
+      var qtyEl = document.getElementById('Quantity');
+      var qty = (qtyEl && qtyEl.value) || 1;
+      var routes = (window.theme && window.theme.routes) || {};
+      var form = document.createElement('form');
+      form.method = 'post';
+      form.action = routes.cart_add || '/cart/add';
+      form.innerHTML =
+        '<input type="hidden" name="id" value="' + id + '">' +
+        '<input type="hidden" name="quantity" value="' + qty + '">' +
+        '<input type="hidden" name="return_to" value="/checkout">';
+      document.body.appendChild(form);
+      form.submit();
+    });
+  }
 })();

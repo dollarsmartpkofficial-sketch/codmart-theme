@@ -367,16 +367,9 @@
         <span class="price" data-sticky-price>{{ variant.price | money }}</span>
       </div>
       <div class="sticky-atc__acts">
-        {%- if cod_available and cod_mode != 'inline' -%}
-          <button type="button" class="btn btn--cod" data-modal-open="CodModal">
-            {% render 'icon', name: 'truck', size: 17 %}
-            <span class="sticky-atc__label">{{ settings.cod_form_trigger }}</span>
-          </button>
-        {%- else -%}
-          <button type="submit" form="ProductForm" class="btn btn--primary">
-            {{ 'products.product.add_to_cart' | t }}
-          </button>
-        {%- endif -%}
+        <button type="button" class="btn btn--primary" data-sticky-buynow {% unless variant.available %}disabled{% endunless %}>
+          <span class="sticky-atc__label">{% if variant.available %}Buy it now{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+        </button>
       </div>
     </div>
   </div>
