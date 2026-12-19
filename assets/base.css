@@ -667,9 +667,9 @@ body:not(.animations-on) .hero__emoji:not(.is-active){display:none}
 .accordion__content ul{margin-block-start:8px;margin-inline-start:18px;list-style:disc;display:flex;flex-direction:column;gap:5px}
 
 .sticky-atc{
-  position:sticky;bottom:0;z-index:40;background:var(--bg);
+  position:fixed;left:0;right:0;bottom:0;width:100%;z-index:40;background:var(--bg);
   border-block-start:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);
-  padding-block:10px;margin-block-start:28px;
+  padding-block:10px;
 }
 .sticky-atc__in{display:flex;align-items:center;gap:12px}
 .sticky-atc__info{flex:1;min-width:0}
@@ -971,8 +971,11 @@ body:not(.animations-on) .hero__emoji:not(.is-active){display:none}
   @starting-style{.modal.is-open:not(.modal--drawer) .modal__card{opacity:1;transform:translateY(100%)}}
   .modal:not(.modal--drawer) .modal__grabber{display:block}
   .sticky-atc img{display:none}
-  .sticky-atc__label{display:none}
-  .sticky-atc__info b{font-size:12.5px}
+  .sticky-atc__acts{flex:1}
+  .sticky-atc__acts .btn{width:100%;justify-content:center;font-size:13px}
+  .sticky-atc__label{white-space:nowrap}
+  .sticky-atc__info b{display:none}
+  .sticky-atc .price{font-size:15px;font-weight:800}
 }
 
 /* ---------- print ---------- */
