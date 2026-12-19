@@ -25,14 +25,14 @@
           "type": "menu",
           "settings": {
             "heading": "Shop",
-            "menu": "footer"
+            "menu": "footer-shop"
           }
         },
         "menu-help": {
           "type": "menu",
           "settings": {
             "heading": "Help",
-            "menu": "footer"
+            "menu": "footer-help"
           }
         },
         "contact": {
