@@ -1,0 +1,37 @@
+<style>
+.ds-bud{max-width:1200px;margin:0 auto;padding:16px 14px 26px;}
+.ds-bud__head{display:flex;align-items:center;gap:10px;margin:0 0 18px;}
+.ds-bud__bar{width:5px;height:26px;background:#800000;border-radius:3px;display:inline-block;}
+.ds-bud__title{font-size:22px;font-weight:700;color:#1a1a1a;margin:0;}
+.ds-bud__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(min-width:768px){.ds-bud__title{font-size:26px;}}
+@media(max-width:600px){.ds-bud__grid{grid-template-columns:1fr;}.ds-bud__title{font-size:20px;}}
+.ds-bud__card{position:relative;border-radius:16px;overflow:hidden;padding:26px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:center;color:#fff;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 6px 18px rgba(0,0,0,.12);}
+.ds-bud__card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.22);}
+.ds-bud__c1{background:linear-gradient(135deg,#2a2a2a,#111111);}
+.ds-bud__c2{background:linear-gradient(135deg,#9B1B1B,#7A1515);}
+.ds-bud__c3{background:linear-gradient(135deg,#C99700,#A67B00);}
+.ds-bud__k{font-size:13px;font-weight:600;opacity:.85;letter-spacing:.5px;text-transform:uppercase;}
+.ds-bud__big{font-size:40px;font-weight:800;line-height:1;margin:6px 0 4px;}
+.ds-bud__sub{font-size:13.5px;opacity:.92;}
+.ds-bud__cta{margin-top:14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;}
+.ds-bud__cta i{font-style:normal;transition:transform .25s ease;}
+.ds-bud__card:hover .ds-bud__cta i{transform:translateX(4px);}
+</style>
+<div class="ds-bud">
+  <div class="ds-bud__head"><span class="ds-bud__bar"></span><h2 class="ds-bud__title">Shop by Budget</h2></div>
+  <div class="ds-bud__grid">
+    <a class="ds-bud__card ds-bud__c1" href="/collections/all?filter.v.price.lte=250">
+      <span class="ds-bud__k">Starting at</span><span class="ds-bud__big">Rs 250</span><span class="ds-bud__sub">Everyday steals under Rs 250</span><span class="ds-bud__cta">Shop Now <i>&rarr;</i></span>
+    </a>
+    <a class="ds-bud__card ds-bud__c2" href="/collections/all?filter.v.price.lte=500">
+      <span class="ds-bud__k">Under</span><span class="ds-bud__big">Rs 500</span><span class="ds-bud__sub">Great value picks under Rs 500</span><span class="ds-bud__cta">Shop Now <i>&rarr;</i></span>
+    </a>
+    <a class="ds-bud__card ds-bud__c3" href="/collections/all?filter.v.price.lte=1000">
+      <span class="ds-bud__k">Under</span><span class="ds-bud__big">Rs 1000</span><span class="ds-bud__sub">Premium finds under Rs 1000</span><span class="ds-bud__cta">Shop Now <i>&rarr;</i></span>
+    </a>
+  </div>
+</div>
+{% schema %}
+{"name":"Shop by Budget","settings":[],"presets":[{"name":"Shop by Budget"}]}
+{% endschema %}

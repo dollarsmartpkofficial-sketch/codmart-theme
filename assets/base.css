@@ -316,28 +316,17 @@ body:not(.animations-on) .hero__emoji:not(.is-active){display:none}
 .hero__note{margin-block-start:14px;font-size:13px;color:rgba(255,255,255,.75)}
 
 /* ---------- category grid ---------- */
-.cats{--cols:var(--cols-desktop,6);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px}
-.cat{
-  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 10px;text-align:center;transition:border-color var(--dur),transform var(--dur),box-shadow var(--dur);
-}
-.cat:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:var(--shadow)}
-.cat__icon{
-  width:64px;height:64px;margin:0 auto 12px;background:var(--brand-soft);
-  display:grid;place-items:center;font-size:30px;overflow:hidden;transition:transform var(--dur),box-shadow var(--dur);
-}
+.cats{--cols:var(--cols-desktop,6);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px 10px}
+.cat{background:transparent;border:0;border-radius:0;padding:4px;text-align:center;text-decoration:none;transition:transform var(--dur)}
+.cat:hover{transform:none;box-shadow:none}
+.cat__icon{width:110px;max-width:100%;aspect-ratio:1/1;margin:0 auto 10px;background:#fff;border:3px solid var(--brand);box-shadow:0 4px 14px rgba(128,0,0,.15);display:grid;place-items:center;font-size:40px;overflow:hidden;transition:transform var(--dur),box-shadow var(--dur),border-color var(--dur)}
+.cat:hover .cat__icon{transform:translateY(-4px);box-shadow:0 9px 22px rgba(128,0,0,.28);border-color:#a10000}
 .cat--circle .cat__icon{border-radius:50%}
 .cat--rounded .cat__icon{border-radius:var(--radius)}
 .cat--square .cat__icon{border-radius:0}
-.cat:hover .cat__icon{transform:scale(1.08)}
-.cats .cat:nth-child(6n+1) .cat__icon{background:#FCE4E4}
-.cats .cat:nth-child(6n+2) .cat__icon{background:#E3F2E8}
-.cats .cat:nth-child(6n+3) .cat__icon{background:#E4ECFB}
-.cats .cat:nth-child(6n+4) .cat__icon{background:#FDEFD9}
-.cats .cat:nth-child(6n+5) .cat__icon{background:#F1E6FA}
-.cats .cat:nth-child(6n+6) .cat__icon{background:#E0F3F4}
-.cat__icon img{width:100%;height:100%;object-fit:cover}
-.cat b{display:block;font-size:13px;font-weight:700;line-height:1.3}
+.cat__icon img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.cat:hover .cat__icon img{transform:scale(1.09)}
+.cat b{display:block;font-size:14px;font-weight:700;line-height:1.3;color:var(--brand)}
 .cat > span:last-child{font-size:11.5px;color:var(--muted)}
 
 /* ---------- promo banners ---------- */

@@ -39,11 +39,11 @@
             {%- case block.settings.icon_type -%}
               {%- when 'image' -%}
                 {%- if block.settings.image != blank -%}
-                  <img src="{{ block.settings.image | image_url: width: 120 }}" alt="" width="56" height="56" loading="lazy">
+                  <img src="{{ block.settings.image | image_url: width: 240 }}" alt="" width="56" height="56" loading="lazy">
                 {%- endif -%}
               {%- when 'collection' -%}
                 {%- if coll.image -%}
-                  <img src="{{ coll.image | image_url: width: 120 }}" alt="" width="56" height="56" loading="lazy">
+                  <img src="{{ coll.image | image_url: width: 240 }}" alt="" width="56" height="56" loading="lazy">
                 {%- endif -%}
               {%- when 'none' -%}
               {%- else -%}
