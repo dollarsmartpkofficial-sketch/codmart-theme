@@ -144,7 +144,7 @@
               {%- if forloop.index <= cols -%}
                 {%- assign is_lazy = false -%}
               {%- endif -%}
-              {% render 'product-card', product: product, lazy: is_lazy, columns: cols %}
+              {%- if product.available -%}{% render 'product-card', product: product, lazy: is_lazy, columns: cols %}{%- endif -%}
             {%- endfor -%}
           </div>
 
