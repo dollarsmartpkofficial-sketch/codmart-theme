@@ -148,8 +148,35 @@
             {%- endfor -%}
           </div>
 
-          {%- if paginate.pages > 1 -%}
-            {% render 'pagination', paginate: paginate %}
+          {%- if paginate.next -%}
+            <div class="load-more-wrap" style="text-align:center;margin-block:28px 10px">
+              <a href="{{ paginate.next.url }}" class="btn load-more-btn" rel="next">Load more</a>
+            </div>
+            <script>
+            (function(){
+              function init(){
+                var wrap=document.querySelector('.load-more-wrap'); if(!wrap){return;}
+                var btn=wrap.querySelector('.load-more-btn');
+                var grid=document.querySelector('.product-grid');
+                if(!btn){return;} if(!grid){return;}
+                btn.addEventListener('click',function(e){
+                  e.preventDefault();
+                  var url=btn.getAttribute('href'); if(!url){return;}
+                  var orig=btn.textContent; btn.textContent='Loading...'; btn.style.pointerEvents='none';
+                  fetch(url).then(function(r){return r.text();}).then(function(html){
+                    var doc=new DOMParser().parseFromString(html,'text/html');
+                    var ng=doc.querySelector('.product-grid');
+                    if(ng){ while(ng.firstElementChild){ grid.appendChild(ng.firstElementChild); } }
+                    var nb=doc.querySelector('.load-more-btn');
+                    var nu=nb?nb.getAttribute('href'):null;
+                    if(nu){ btn.setAttribute('href',nu); btn.textContent=orig; btn.style.pointerEvents=''; }
+                    else{ wrap.parentNode.removeChild(wrap); }
+                  }).catch(function(){ btn.textContent=orig; btn.style.pointerEvents=''; window.location.href=url; });
+                });
+              }
+              if(document.readyState!=='loading'){ init(); } else { document.addEventListener('DOMContentLoaded',init); }
+            })();
+            </script>
           {%- endif -%}
         {%- else -%}
           <div class="empty-state">
