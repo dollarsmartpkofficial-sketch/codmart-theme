@@ -139,7 +139,7 @@
       </div>
     {%- endif -%}
 
-    <div class="cod-form__fields">
+    <form class="cod-form__fields" autocomplete="on">
       <div class="field field--full">
         <label for="CodName-{{ product.id }}">{{ 'cod.form.name' | t }} <span class="req">*</span></label>
         <input id="CodName-{{ product.id }}" type="text" name="name" autocomplete="name"
@@ -226,7 +226,7 @@
           <textarea id="CodNotes-{{ product.id }}" name="notes" rows="2"></textarea>
         </div>
       {%- endif -%}
-    </div>
+    </form>
 
     <div class="order-summary" data-cod-summary>
       <div class="order-summary__row">
