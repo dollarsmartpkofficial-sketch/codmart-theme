@@ -367,8 +367,8 @@
         <span class="price" data-sticky-price>{{ variant.price | money }}</span>
       </div>
       <div class="sticky-atc__acts">
-        <button type="button" class="btn btn--primary" data-sticky-buynow {% unless variant.available %}disabled{% endunless %}>
-          <span class="sticky-atc__label">{% if variant.available %}Buy it now{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+        <button type="button" class="btn btn--primary" data-modal-open="CodModal" {% unless variant.available %}disabled{% endunless %}>
+          <span class="sticky-atc__label">{% if variant.available %}Order now{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
         </button>
       </div>
     </div>
