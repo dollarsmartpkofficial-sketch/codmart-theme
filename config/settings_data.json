@@ -90,12 +90,12 @@
         "settings": {
           "api_key": "xpay_pk_live_6da57ef10eee22e7d479ca9a8a32fa6cfa409149f0ad41ea9b4138413f4bfb72",
           "account_id": "65fc550949f7354b",
-          "enabled": true,
-          "plp_toggle": true,
-          "pdp_toggle": true,
-          "cart_toggle": true,
-          "cart_drawer_toggle": true,
-          "bnpl_widget_bg_color": "#F0F0F0",
+          "enabled": false,
+          "plp_toggle": false,
+          "pdp_toggle": false,
+          "cart_toggle": false,
+          "cart_drawer_toggle": false,
+          "bnpl_widget_bg_color": "#f0f0f0",
           "bnpl_text_color": "#000000"
         }
       }
