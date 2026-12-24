@@ -141,7 +141,7 @@
 
       if (!bad && input.name === 'phone') {
         // Accept local (03001234567) and international (+92 300 1234567) forms.
-        bad = value.replace(/[^\d]/g, '').length < 10;
+        bad = !/^03\d{9}$/.test(value.replace(/\D/g, '').replace(/^92/, '0'));
       }
 
       setError(input, bad);
@@ -260,18 +260,22 @@
       signal: controller ? controller.signal : undefined
     })
       .then(function (res) {
-        return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+        return res.json().then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
       })
       .then(function (r) {
         clearTimeout(timer);
-        if (!r.ok || !r.body || !r.body.order_number) throw new Error((r.body && r.body.error) || 'rejected');
-        showDone(r.body);
+        if (r.ok && r.body && r.body.order_number) { showDone(r.body); return; }
+        if (r.status >= 400 && r.status < 500) {
+          var note = form.querySelector('[data-cod-error]');
+          if (note) { note.textContent = (r.body && r.body.error) || strings().codFailed || 'Please check your details.'; note.hidden = !note.textContent; }
+          if (submit) submit.removeAttribute('aria-disabled');
+          return;
+        }
+        throw new Error((r.body && r.body.error) || 'rejected');
       })
       .catch(function (err) {
         clearTimeout(timer);
         console.error('[cod-form] order service:', err && err.message);
-        var note = form.querySelector('[data-cod-error]');
-        if (note) { note.textContent = strings().codFailed || ''; note.hidden = !note.textContent; }
         goToCheckout();
       });
   }

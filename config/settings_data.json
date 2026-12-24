@@ -48,7 +48,7 @@
     "cod_form_trigger": "Order now — cash on delivery",
     "cod_form_button": "Confirm order",
     "cod_form_success": "Thank you! Order received",
-    "cod_field_email": true,
+    "cod_field_email": false,
     "cod_field_notes": false,
     "whatsapp_enabled": false,
     "whatsapp_message": "Assalam-o-Alaikum! Mujhe ye product chahiye:",
