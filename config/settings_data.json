@@ -81,7 +81,8 @@
     "whatsapp_number": "923133330208",
     "logo_alt": "shopify://shop_images/Mart_1.png",
     "store_address": "Shop #38, Basement Saima Pari Mall,\nBlock H North Nazimabad Town,\nKarachi 75800, Pakistan",
-    "support_email": "dollarsmartpkofficial@gmail.com"
+    "support_email": "dollarsmartpkofficial@gmail.com",
+    "cod_min_price": "0"
   },
   "platform_customizations": {}
 }
